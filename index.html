@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00a650">
+<title>SURE TIPS</title>
+<style>
+/* Colours: change these 4 lines to restyle every bar */
+:root{--bar:#00a650;--bar2:#007a3b;--accent:#ffd400;--onbar:#ffffff;
+--bg:#f2f5f3;--card:#fff;--text:#13261b;--mute:#667a6e;--line:#dfe8e2;--red:#d93a3a;--ok:#00a650}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:10;background:var(--bar);color:var(--onbar);padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;border-bottom:3px solid var(--accent)}
+header h1{margin:0;font-size:22px;letter-spacing:1.5px;font-weight:800;text-align:left}
+main{max-width:720px;margin:0 auto;padding:16px}
+h2{font-size:18px;margin:18px 0 10px}
+.empty{color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;font-size:14px}
+.feed{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.win{flex:0 0 150px;min-width:0;scroll-snap-align:start}
+.win .pic{width:150px;height:150px;border-radius:22px;background:linear-gradient(135deg,var(--bar2),var(--bar));display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden;position:relative}
+.win .pic img{width:100%;height:100%;object-fit:cover}
+.win .pic b{position:absolute;left:8px;bottom:8px;background:var(--accent);color:#1a1a1a;font-size:12px;padding:3px 8px;border-radius:999px}
+.win .t{font-weight:700;font-size:14px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .s{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.tip .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tip h3{margin:0;font-size:16px;min-width:0;overflow-wrap:anywhere}
+.tag{font-size:11px;background:var(--bar);color:#fff;padding:2px 8px;border-radius:999px;display:inline-block;margin-top:4px}
+.tag.b{background:var(--bar2)}
+.meta{font-size:13px;color:var(--mute);margin-top:6px}
+.price{font-weight:800;color:var(--bar2);white-space:nowrap}
+.lock{margin-top:12px;display:flex;align-items:center;gap:10px}
+.blur{flex:1;min-width:0;background:var(--bg);border-radius:10px;padding:10px;font-family:monospace;letter-spacing:3px;color:var(--mute);filter:blur(3px);user-select:none;overflow:hidden;white-space:nowrap}
+button{font:inherit;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.btn{background:var(--bar);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700}
+.btn.gold{background:var(--accent);color:#1a1a1a}
+.btn.grey{background:var(--line);color:var(--text)}
+.btn.ghost{background:transparent;color:var(--red);border:1px solid var(--red);padding:6px 10px;font-size:13px}
+.code{margin-top:12px;background:rgba(0,166,80,.1);border:1px solid var(--ok);border-radius:12px;padding:12px;word-break:break-all;font-family:monospace;font-size:16px;font-weight:700}
+.row{display:flex;gap:8px;margin-top:8px}.row .btn{flex:1}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:3px solid var(--accent);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{flex:1;background:none;border:0;padding:9px 0 11px;color:rgba(255,255,255,.75);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button i{font-style:normal;font-size:20px}
+nav button.on{color:var(--accent);font-weight:700}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:30}
+.modal.show{display:flex}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);border-top:4px solid var(--bar)}
+.err{color:var(--red);font-size:13px;margin-top:6px;min-height:16px}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.item span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec{display:flex;justify-content:space-between;align-items:center}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.stats div{background:var(--bg);border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--mute)}
+.stats b{display:block;font-size:15px;color:var(--text);margin-top:2px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--bar2);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;display:none;z-index:40;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<header><h1>SURE TIPS</h1></header>
+<main id="app"></main>
+<nav>
+  <button data-v="home"><i>🏠</i>Home</button>
+  <button data-v="tips"><i>🎟️</i>Tips</button>
+  <button data-v="admin"><i>🔐</i>Admin</button>
+</nav>
+<div class="modal" id="payModal"><div class="sheet" id="paySheet"></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=(n,c)=>(c||"UGX")+" "+Number(n).toLocaleString();
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let buyer=store.get("st_buyer");
+if(!/^[a-f0-9]{32}$/.test(buyer||"")){buyer=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");store.set("st_buyer",buyer)}
+let token="";try{token=sessionStorage.getItem("st_admin")||""}catch(e){}
+let S={tips:[],wins:[],cfg:{},view:"home",loading:true,failed:false,adminTips:[],sales:null};
+
+async function api(path,opt={}){
+  const h={"Content-Type":"application/json","X-Buyer":buyer};
+  if(opt.admin&&token)h.Authorization="Bearer "+token;
+  const r=await fetch(path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined});
+  let j={};try{j=await r.json()}catch(e){}
+  if(r.status===401&&opt.admin){token="";try{sessionStorage.removeItem("st_admin")}catch(e){}render()}
+  if(!r.ok)throw new Error(j.error||"Something went wrong");
+  return j;
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3500)}
+async function refresh(){
+  try{[S.tips,S.wins]=await Promise.all([api("/api/tips"),api("/api/wins")]);S.failed=false}catch(e){S.failed=true}
+  S.loading=false;
+  if(!document.activeElement||!/INPUT|SELECT/.test(document.activeElement.tagName))render();
+}
+function go(v){S.view=v;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));render();scrollTo(0,0);if(v==="admin"&&token)loadAdmin()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+function winsHTML(){
+  if(!S.wins.length)return '<div class="empty">No winning highlights yet.</div>';
+  return '<div class="feed">'+S.wins.map(w=>`<div class="win"><div class="pic">${w.img?`<img alt="" src="${esc(w.img)}">`:"🏆"}${w.amount?`<b>${esc(w.amount)}</b>`:""}</div><div class="t">${esc(w.title)}</div><div class="s">${esc(w.note||"Winner")}</div></div>`).join("")+'</div>';
+}
+function tipsHTML(){
+  if(S.loading)return '<div class="empty">Loading…</div>';
+  if(S.failed&&!S.tips.length)return '<div class="empty">Can\'t reach the server. Check your internet and pull to refresh.</div>';
+  if(!S.tips.length)return '<div class="empty">No tips posted yet. Check back soon.</div>';
+  return S.tips.map(t=>`<div class="tip"><div class="top"><div><h3>${esc(t.title)}</h3><span class="tag">${t.type==="link"?"Link":"Booking code"}</span>${t.bookie?` <span class="tag b">${esc(t.bookie)}</span>`:""}</div><div class="price">${t.unlocked?"Unlocked":money(t.price,t.cur)}</div></div>
+  ${t.odds?`<div class="meta">Total odds: <b>${esc(t.odds)}</b></div>`:""}
+  ${t.unlocked?`<div class="code">${t.type==="link"&&/^https:\/\//i.test(t.content)?`<a href="${esc(t.content)}" target="_blank" rel="noopener">${esc(t.content)}</a>`:esc(t.content)}</div><div class="row"><button class="btn" data-copy="${t.id}">Copy</button></div>`
+  :`<div class="lock"><div class="blur">••••••••••</div><button class="btn gold" data-pay="${t.id}">🔒 Unlock</button></div>`}</div>`).join("");
+}
+function adminHTML(){
+  if(!token)return `<div class="box"><h2 style="margin-top:0">Admin login</h2><label>Private password</label><input id="pw" type="password" autocomplete="off" placeholder="Enter password"><div class="err" id="pwErr"></div><button class="btn" id="login" style="width:100%;margin-top:8px">Enter</button></div>`;
+  const s=S.sales;
+  return `<div class="sec"><h2 style="margin:0">Admin panel</h2><button class="btn ghost" id="logout">Log out</button></div>
+  <div class="box" style="margin-top:12px"><h3 style="margin:0">Sales</h3>${s?`<div class="stats"><div>Sold<b>${s.count}</b></div><div>Last 24h<b>${Number(s.today).toLocaleString()}</b></div><div>Total UGX<b>${Number(s.total).toLocaleString()}</b></div></div>${s.recent.map(r=>`<div class="item"><span>${esc(r.tip)} · ${esc(r.phone)}</span><b>${Number(r.amount).toLocaleString()}</b></div>`).join("")}`:'<div class="meta">Loading…</div>'}</div>
+  <div class="box"><h3 style="margin:0">Upload link / code</h3>
+    <label>Title</label><input id="tTitle" maxlength="80" placeholder="e.g. Sunday 10 odds mega slip">
+    <label>Type</label><select id="tType"><option value="code">Booking code</option><option value="link">Link</option></select>
+    <label>Link or code (hidden until paid)</label><input id="tContent" maxlength="500" placeholder="e.g. 7XK2P9 or https://...">
+    <label>Bookmaker (optional)</label><input id="tBookie" maxlength="30" placeholder="e.g. betPawa">
+    <label>Total odds (optional)</label><input id="tOdds" maxlength="12" placeholder="e.g. 12.5">
+    <label>Price to unlock (UGX)</label><input id="tPrice" type="number" inputmode="numeric" placeholder="e.g. 5000">
+    <div class="err" id="tErr"></div><button class="btn" id="addTip" style="width:100%">Post</button></div>
+  <div class="box"><h3 style="margin:0">Upload winners highlight</h3>
+    <label>Title</label><input id="wTitle" maxlength="80" placeholder="e.g. Saturday slip won!">
+    <label>Amount / odds won (optional)</label><input id="wAmt" maxlength="20" placeholder="e.g. 25.4x or UGX 2M">
+    <label>Note (optional)</label><input id="wNote" maxlength="80" placeholder="e.g. Customer cashed out">
+    <label>Photo / screenshot (optional)</label><input id="wImg" type="file" accept="image/*">
+    <div class="err" id="wErr"></div><button class="btn" id="addWin" style="width:100%">Post highlight</button></div>
+  <div class="box"><h3 style="margin:0 0 4px">Posted tips</h3>${S.adminTips.length?S.adminTips.map(t=>`<div class="item"><span>${esc(t.title)} · ${money(t.price,t.cur)}</span><button class="btn ghost" data-deltip="${t.id}">Delete</button></div>`).join(""):'<div class="meta">None yet.</div>'}</div>
+  <div class="box"><h3 style="margin:0 0 4px">Posted highlights</h3>${S.wins.length?S.wins.map(w=>`<div class="item"><span>${esc(w.title)}</span><button class="btn ghost" data-delwin="${w.id}">Delete</button></div>`).join(""):'<div class="meta">None yet.</div>'}</div>`;
+}
+function render(){
+  const a=$("#app");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
+  if(S.view==="home")a.innerHTML=`<h2 style="margin-top:4px">🏆 Recent winners</h2>${winsHTML()}<h2>Latest tips</h2>${tipsHTML()}`;
+  else if(S.view==="tips")a.innerHTML=`<h2 style="margin-top:4px">🎟️ All tips</h2>${tipsHTML()}`;
+  else{a.innerHTML=adminHTML();bindAdmin()}
+}
+async function loadAdmin(){
+  try{[S.adminTips,S.sales]=await Promise.all([api("/api/admin/tips",{admin:true}),api("/api/admin/sales",{admin:true})]);if(S.view==="admin")render()}catch(e){}
+}
+</script>
+<script>
+document.addEventListener("click",async e=>{
+  const p=e.target.closest("[data-pay]");if(p)return openPay(p.dataset.pay);
+  const c=e.target.closest("[data-copy]");
+  if(c){const t=S.tips.find(x=>x.id===c.dataset.copy);try{await navigator.clipboard.writeText(t.content);c.textContent="Copied ✓"}catch(_){c.textContent="Press & hold to copy"}}
+  const dt=e.target.closest("[data-deltip]");
+  if(dt){try{await api("/api/admin/tips/"+dt.dataset.deltip,{method:"DELETE",admin:true});await loadAdmin();refresh()}catch(x){toast(x.message)}}
+  const dw=e.target.closest("[data-delwin]");
+  if(dw){try{await api("/api/admin/wins/"+dw.dataset.delwin,{method:"DELETE",admin:true});await refresh();loadAdmin()}catch(x){toast(x.message)}}
+});
+function bindAdmin(){
+  const l=$("#login");
+  if(l){const doLogin=async()=>{l.disabled=true;try{const r=await api("/api/admin/login",{method:"POST",body:{password:$("#pw").value}});token=r.token;try{sessionStorage.setItem("st_admin",token)}catch(e){}render();loadAdmin()}catch(e){$("#pwErr").textContent=e.message;l.disabled=false}};l.onclick=doLogin;$("#pw").onkeydown=e=>{if(e.key==="Enter")doLogin()};return}
+  $("#logout").onclick=()=>{token="";try{sessionStorage.removeItem("st_admin")}catch(e){}render()};
+  $("#addTip").onclick=async()=>{
+    const b=$("#addTip");b.disabled=true;
+    try{await api("/api/admin/tips",{method:"POST",admin:true,body:{title:$("#tTitle").value,type:$("#tType").value,content:$("#tContent").value,bookie:$("#tBookie").value,odds:$("#tOdds").value,price:$("#tPrice").value}});toast("Posted ✓");await loadAdmin();refresh()}
+    catch(e){$("#tErr").textContent=e.message;b.disabled=false}
+  };
+  $("#addWin").onclick=async()=>{
+    const b=$("#addWin"),f=$("#wImg").files[0];b.disabled=true;
+    try{
+      let img="";
+      if(f){img=await shrink(f)}
+      await api("/api/admin/wins",{method:"POST",admin:true,body:{title:$("#wTitle").value,amount:$("#wAmt").value,note:$("#wNote").value,img}});
+      toast("Highlight posted ✓");await refresh();loadAdmin();
+    }catch(e){$("#wErr").textContent=e.message;b.disabled=false}
+  };
+}
+function shrink(f){return new Promise((ok,no)=>{
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const s=Math.min(1,500/Math.max(img.width,img.height)),cv=document.createElement("canvas");cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv.toDataURL("image/jpeg",.78))};
+  img.onerror=()=>no(new Error("Could not read that image"));img.src=u;
+})}
+function openPay(id){
+  const t=S.tips.find(x=>x.id===id);if(!t)return;
+  $("#paySheet").innerHTML=`<h3 style="margin:0">Unlock: ${esc(t.title)}</h3><div class="meta">Amount to pay: <b class="price">${money(t.price,t.cur)}</b></div>
+  <label>Mobile Money network</label><select id="pNet"><option value="MTN">MTN Mobile Money</option><option value="AIRTEL">Airtel Money</option></select>
+  <label>Phone number</label><input id="pPhone" type="tel" inputmode="tel" placeholder="07XXXXXXXX">
+  <div class="err" id="pErr"></div>
+  <div class="row"><button class="btn grey" id="pCancel">Cancel</button><button class="btn gold" id="pGo">Pay ${money(t.price,t.cur)}</button></div>
+  ${S.cfg.demo?'<div class="note">DEMO MODE: no real money moves.</div>':'<div class="note">You will approve the payment on your phone. Your code unlocks right after.</div>'}`;
+  $("#payModal").classList.add("show");
+  $("#pCancel").onclick=()=>$("#payModal").classList.remove("show");
+  $("#pGo").onclick=async()=>{
+    const go=$("#pGo");go.disabled=true;go.textContent="Please wait…";$("#pErr").textContent="";
+    try{
+      const r=await api("/api/pay",{method:"POST",body:{tipId:id,phone:$("#pPhone").value,network:$("#pNet").value}});
+      if(r.link){location.href=r.link;return}
+      if(r.demo){await api("/api/pay/demo-confirm",{method:"POST",body:{ref:r.ref}})}
+      $("#payModal").classList.remove("show");toast("Unlocked ✓");await refresh();
+    }catch(e){$("#pErr").textContent=e.message;go.disabled=false;go.textContent="Pay "+money(t.price,t.cur)}
+  };
+}
+$("#payModal").addEventListener("click",e=>{if(e.target.id==="payModal")e.target.classList.remove("show")});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+setInterval(()=>{if(!document.hidden&&S.view!=="admin")refresh()},30000);
+(async()=>{
+  try{S.cfg=await api("/api/config")}catch(e){}
+  const q=new URLSearchParams(location.search).get("pay");
+  if(q){history.replaceState(null,"","/");S.view="tips";toast(q==="success"?"Payment received ✓ Your code is unlocked":q==="cancelled"?"Payment cancelled":"Payment not confirmed. If money was taken, contact us.")}
+  go(S.view);refresh();
+})();
+</script>
+</body>
+</html>
